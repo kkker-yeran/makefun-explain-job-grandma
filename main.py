@@ -13,10 +13,10 @@ from pathlib import Path
 
 def build_line() -> str:
     fragments = [
-        "Grandma,", "I", "train", "chatbots", "to", "sound",
-        "helpful,", "then", "spend", "my", "day", "apologizing",
-        "when", "they", "confidently", "invent", "nonsense",
-        "like", "a", "gossiping", "parrot.",
+        "Grandma,", "I", "teach", "computers", "small", "talk,",
+        "then", "follow", "them", "around", "correcting", "the",
+        "confident", "fibs", "they", "tell", "strangers", "at",
+        "work.",
     ]
     return " ".join(fragments)
 
@@ -38,7 +38,7 @@ def validate(line: str) -> None:
         raise ValueError("entry must not contain double spaces")
     if not line.isascii():
         raise ValueError("entry must be plain ASCII for safe judging")
-    for cue in ('Grandma', 'chatbots', 'parrot'):
+    for cue in ('Grandma', 'computers', 'fibs'):
         if cue not in line:
             raise ValueError(f"entry must keep the {cue!r} cue")
     if not line.endswith("."):
