@@ -1,78 +1,70 @@
 #!/usr/bin/env python3
-"""A modern job explained to grandma in one sentence.
-
-Writes the entry (at most 25 words, one line) to
-/output/entry.txt by default, or to a path given with --output.
-"""
+"""Generate a one-sentence explanation of a modern job for grandma."""
 
 import argparse
 import os
-import stat
-import sys
 from pathlib import Path
 
+FRAGMENTS = [
+    "Grandma,",
+    "I",
+    "am",
+    "a",
+    "product",
+    "manager:",
+    "I",
+    "herd",
+    "programmers",
+    "like",
+    "cats,",
+    "then",
+    "translate",
+    "their",
+    "complaints",
+    "into",
+    "calendar",
+    "invites",
+    "nobody",
+    "wanted.",
+]
+
+
 def build_line() -> str:
-    fragments = [
-        "Grandma,", "I", "teach", "computers", "small", "talk,",
-        "then", "follow", "them", "around", "correcting", "the",
-        "confident", "fibs", "they", "tell", "strangers", "at",
-        "work.",
-    ]
-    return " ".join(fragments)
-
-
-LINE = build_line()
-MAX_WORDS = 25
-DEFAULT_OUTPUT = "/output/entry.txt"
-DESCRIPTION = 'Write the explain-your-job-to-grandma entry line.'
+    return " ".join(FRAGMENTS)
 
 
 def validate(line: str) -> None:
-    if not line:
-        raise ValueError("entry line must not be empty")
-    if "\n" in line or "\r" in line or "\t" in line:
-        raise ValueError("entry must be exactly one line")
-    if line != line.strip():
-        raise ValueError("entry must not have leading/trailing whitespace")
-    if "  " in line:
-        raise ValueError("entry must not contain double spaces")
+    if not line or line != line.strip() or "  " in line:
+        raise ValueError("line must have no stray whitespace")
+    if "\n" in line or "\r" in line:
+        raise ValueError("line must be a single line")
     if not line.isascii():
-        raise ValueError("entry must be plain ASCII for safe judging")
-    for cue in ('Grandma', 'computers', 'fibs'):
-        if cue not in line:
-            raise ValueError(f"entry must keep the {cue!r} cue")
-    if not line.endswith("."):
-        raise ValueError("entry must end with a period")
-    if line.count(".") != 1 or "!" in line or "?" in line:
-        raise ValueError("entry must be exactly one sentence")
-    words = len(line.split())
-    if words > MAX_WORDS:
-        raise ValueError(
-            f"entry is {words} words; limit is at most {MAX_WORDS}"
-        )
+        raise ValueError("line must be plain ASCII")
+    if len(line.split()) > 25:
+        raise ValueError("line must be at most 25 words")
+    if not line.endswith(".") or sum(line.count(mark) for mark in ".!?") != 1:
+        raise ValueError("line must be exactly one sentence")
+    if not line.startswith("Grandma,"):
+        raise ValueError("line must address grandma directly")
 
 
-def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=DESCRIPTION)
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output",
-        default=DEFAULT_OUTPUT,
-        help=f"output file path (default: {DEFAULT_OUTPUT})",
+        default="/output/entry.txt",
+        help="where to write the entry (default: /output/entry.txt)",
     )
-    args = parser.parse_args(argv)
+    args = parser.parse_args()
 
-    try:
-        validate(LINE)
-    except ValueError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 1
+    line = build_line()
+    validate(line)
 
-    output = Path(args.output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(LINE + "\n", encoding="utf-8")
-    os.chmod(output, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
-
-    print(LINE)
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(line + "\n", encoding="ascii")
+    os.chmod(output_path, 0o644)
+    print(line)
     return 0
 
 
