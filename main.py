@@ -11,11 +11,17 @@ import stat
 import sys
 from pathlib import Path
 
-ADDRESS = "Grandma, as a prompt engineer"
-JOB = "I teach computers to guess what people mean,"
-TWIST = "then apologize when they don't;"
-TRANSLATION = "customer service for robots."
-LINE = " ".join([ADDRESS, JOB, TWIST, TRANSLATION])
+def build_line() -> str:
+    fragments = [
+        "Grandma,", "I", "train", "chatbots", "to", "sound",
+        "helpful,", "then", "spend", "my", "day", "apologizing",
+        "when", "they", "confidently", "invent", "nonsense",
+        "like", "a", "gossiping", "parrot.",
+    ]
+    return " ".join(fragments)
+
+
+LINE = build_line()
 MAX_WORDS = 25
 DEFAULT_OUTPUT = "/output/entry.txt"
 DESCRIPTION = 'Write the explain-your-job-to-grandma entry line.'
@@ -32,7 +38,7 @@ def validate(line: str) -> None:
         raise ValueError("entry must not contain double spaces")
     if not line.isascii():
         raise ValueError("entry must be plain ASCII for safe judging")
-    for cue in ('Grandma', 'prompt engineer', 'robots'):
+    for cue in ('Grandma', 'chatbots', 'parrot'):
         if cue not in line:
             raise ValueError(f"entry must keep the {cue!r} cue")
     if not line.endswith("."):

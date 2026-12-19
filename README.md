@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9/kkker-yeran/makefun-explain-job-grandma/rank.svg)](https://make.fun/bounty/u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9)
 [![reward](https://make.fun/badge/u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9/kkker-yeran/makefun-explain-job-grandma/reward.svg)](https://make.fun/bounty/u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9?utm_source=github&utm_medium=readme&utm_campaign=u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9)
 
-A modern job translated for grandma: prompt engineering, minus the jargon, plus the part where somebody still has to say sorry. One line, 22 words (at most 25 allowed):
+A modern job translated for grandma: training chatbots to sound helpful, plus apologizing when they confidently invent nonsense. One line, 21 words (at most 25 allowed):
 
-> Grandma, as a prompt engineer I teach computers to guess what people mean, then apologize when they don't; customer service for robots.
+> Grandma, I train chatbots to sound helpful, then spend my day apologizing when they confidently invent nonsense like a gossiping parrot.
 
 ## Run
 
